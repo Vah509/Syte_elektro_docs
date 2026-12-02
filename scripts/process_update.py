@@ -1,75 +1,94 @@
 #!/usr/bin/env python3
-# scripts/process_cleanup.py
-# Ручное удаление файлов/папок по списку из cleanup-requests/*.txt.
-# Запускается ТОЛЬКО вручную (Actions → Repo Cleanup → Run workflow).
+# scripts/process_update.py
+# Обработка обновления документации. Вызывается из .github/workflows/unzip-and-update.yml.
 #
-# Формат списка: один путь на строку, относительно корня репозитория;
-# пустые строки и строки с # игнорируются. Только явно перечисленное,
-# без масок. Пути вне репозитория и защищённые папки пропускаются.
-# Отсутствующий путь не ошибка, а пометка в отчёте.
+# Шаги: найти ZIP в ai-updates/ → отфильтровать небезопасные файлы →
+# staging (копия репозитория) + распаковка → проверки (секреты, ссылки) →
+# сообщение в Telegram №1 → при успехе перенос файлов архива в репозиторий →
+# сообщение №2 → УДАЛЕНИЕ ZIP И staging ВСЕГДА (try/finally).
+# Код выхода: 0 успех, 1 провал (workflow всё равно коммитит удаление ZIP).
 
 import os
-import shutil
 import sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from lib.send_telegram import send_telegram_message
 
-REPO_ROOT = os.path.realpath(os.getcwd())
-REQUESTS_DIR = os.path.join(REPO_ROOT, "cleanup-requests")
-PROTECTED = {".git", ".github", "scripts", "ai-updates", "cleanup-requests"}
+from lib.checks import run_checks
+from lib.safe_zip import inspect_archive
+from lib.send_telegram import build_info_message, build_result_message, send_telegram_message
+from lib.staging import apply_archive, cleanup_staging, create_staging, promote
+
+REPO_ROOT = os.getcwd()
+AI_UPDATES_DIR = os.path.join(REPO_ROOT, "ai-updates")
+TIMEZONE = "Europe/Bratislava"
 
 
-def find_list() -> str | None:
-    if not os.path.isdir(REQUESTS_DIR):
+def now() -> str:
+    return datetime.now(ZoneInfo(TIMEZONE)).strftime("%H:%M:%S")
+
+
+def find_zip() -> str | None:
+    if not os.path.isdir(AI_UPDATES_DIR):
         return None
-    files = sorted(f for f in os.listdir(REQUESTS_DIR) if f.endswith(".txt"))
-    return os.path.join(REQUESTS_DIR, files[0]) if files else None
-
-
-def read_paths(path: str) -> list[str]:
-    with open(path, encoding="utf-8") as f:
-        return [l.strip() for l in f if l.strip() and not l.strip().startswith("#")]
-
-
-def delete_path(rel: str) -> str:
-    full = os.path.realpath(os.path.join(REPO_ROOT, rel))
-    if full == REPO_ROOT or not full.startswith(REPO_ROOT + os.sep):
-        return f"⚠️ ПРОПУЩЕНО (вне репозитория): `{rel}`"
-    top = os.path.relpath(full, REPO_ROOT).split(os.sep)[0]
-    if top in PROTECTED:
-        return f"⚠️ ПРОПУЩЕНО (защищённый путь): `{rel}`"
-    if not os.path.lexists(full):
-        return f"⏭️ Уже отсутствует: `{rel}`"
-    try:
-        if os.path.isdir(full) and not os.path.islink(full):
-            shutil.rmtree(full)
-            return f"🗑️ Удалена папка: `{rel}`"
-        os.remove(full)
-        return f"🗑️ Удалён файл: `{rel}`"
-    except OSError as err:
-        return f"❌ Ошибка удаления `{rel}`: {err}"
+    zips = sorted(f for f in os.listdir(AI_UPDATES_DIR) if f.endswith(".zip"))
+    return os.path.join(AI_UPDATES_DIR, zips[0]) if zips else None
 
 
 def main() -> None:
     repo = os.path.basename(REPO_ROOT)
-    list_file = find_list()
-    if not list_file:
-        send_telegram_message(f"📦 **Репозиторий:** `{repo}`\nℹ️ В `cleanup-requests/` нет `.txt` со списком.")
-        return
-    name = os.path.basename(list_file)
-    paths = read_paths(list_file)
-    if not paths:
-        send_telegram_message(f"📦 **Репозиторий:** `{repo}`\nℹ️ Список `{name}` пуст, ничего не удалено.")
+    zip_path = find_zip()
+    if not zip_path:
+        print("Архив не найден в ai-updates/: выход без действий.")
         return
 
-    results = [delete_path(p) for p in paths]
-    for r in results:
-        print(r)
-    os.remove(list_file)
+    zip_name = os.path.basename(zip_path)
+    started = now()
+    ok = False
 
-    send_telegram_message("\n".join(
-        ["🧹 **Ручная очистка репозитория**", f"📦 **Репозиторий:** `{repo}`", f"📄 **Список:** `{name}`", "", *results]))
+    try:
+        accepted, rejected = inspect_archive(zip_path)
+        if not accepted:
+            send_telegram_message(build_result_message(
+                False, repo, now(), "В архиве нет файлов, которые можно применить.\n" + "\n".join(rejected[:10])))
+            sys.exit(1)  # finally ниже всё равно удалит ZIP
+
+        print("Создание staging...")
+        staging = create_staging(REPO_ROOT)
+        apply_archive(staging, zip_path, accepted)
+
+        print("Проверки...")
+        result = run_checks(accepted, staging)
+        ok = result["success"]
+
+        send_telegram_message(build_info_message(repo, started, zip_name, accepted, rejected, result["warnings"]))
+
+        if ok:
+            print("Проверки пройдены: перенос файлов в репозиторий.")
+            promote(staging, REPO_ROOT, accepted)
+        else:
+            print("Проверки не пройдены: репозиторий не изменён.")
+
+        send_telegram_message(build_result_message(ok, repo, now(), result["summary"]))
+
+    except Exception as err:  # noqa: BLE001
+        ok = False
+        print(f"Неожиданная ошибка: {err}")
+        send_telegram_message(build_result_message(False, repo, now(), f"Сбой автоматизации: {err}"))
+    finally:
+        try:
+            if os.path.exists(zip_path):
+                os.remove(zip_path)
+        except OSError as err:
+            print(f"Не удалось удалить ZIP: {err}")
+        try:
+            cleanup_staging()
+        except OSError as err:
+            print(f"Не удалось убрать staging: {err}")
+
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
