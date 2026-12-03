@@ -21,7 +21,7 @@
 |---|---|---|---|
 | `id` | строка | имя файла | уникален; повторно тот же id не запускается |
 | `goal` | текст | — | зачем тест; попадает в отчёт и Telegram |
-| `mode` | `audit` `standard` `final` `targets` `lab` `plan` | `standard` | см. таблицу режимов в how-it-works.md |
+| `mode` | `audit` `standard` `final` `targets` `lab` `plan` (синонимы: `quick` = `standard`, `full` = `final`) | `standard` | см. таблицу режимов в how-it-works.md |
 | `base` | адрес | https://elektroschit.com.ua | другой адрес, например preview-ветка Cloudflare |
 | `targets` | путь к `.txt` | — | список страниц (для `targets`, `lab`) |
 | `pages` | массив путей | — | то же, прямо в задании: `["/", "/kontakty/"]` |
@@ -36,7 +36,8 @@
 | `bustAll` | true/false | false | добавлять `?psi=…` к каждому прогону (обход кэша) |
 | `saveRaw` | true/false | true | сохранять сырые отчёты Lighthouse в artifact |
 | `lighthouse` | версия npm | latest | версия пакета `lighthouse` для режима `lab` |
-| `pinnedWorks` | массив slug | встроенный | карточки работ, которые всегда попадают в `standard` |
+| `pinnedWorks` | массив slug | встроенный (`shafa-indykatsii-pozhezhohasinnia`, `post-upravlinnia-osvitlenniiam-16-kanaliv`) | карточки работ, которые всегда попадают в `standard` |
+| `scheduledOnly` | true/false | false | `true`: задание только сохраняется, запускает его расписание (`targets/schedule.json`) |
 
 ## Список страниц (targets/*.txt)
 По одной на строку, `#` — комментарий, можно путь или полный адрес:
