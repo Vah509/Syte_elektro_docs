@@ -16,7 +16,7 @@
 - [ ] Заменить `docs/` в репозитории `elektro` на один файл-указатель на этот репозиторий (`ai-deletes/` разрешает `docs/`).
 - [ ] Заменить `Test_Elektro/docs/` на указатель (или оставить как есть и считать копией).
 - [ ] Убрать устаревшие файлы из claude.ai Project'ов (`context.md` v3, `layouts.md`, `docs-pointer.md`, `page-template.md`, `sitemap-process-description.md`, `deploy-and-sitemap-v2.md`, `testing-site-check.md`), оставить только указание: клонировать этот репозиторий и прочитать `START.md`.
-- [ ] Проверить `marketing/gtm-ga4-tags.md` по панели GTM (код проверить нельзя: GTM-панель не в репозитории).
+- [x] Проверить `marketing/gtm-ga4-tags.md` по панели GTM: сделано 2026-12-03 (экспорт версии 5, данные GA4). Остался вопрос к владельцу: исправить имена событий в двух тегах (см. сам документ).
 - [ ] Добавить в `site/` или `marketing/` документ по SEO, если нужен отдельный.
 - [ ] Удалить `MIGRATION.md`.
 
@@ -40,4 +40,4 @@
 - UA-каталог `/vykonani-roboty/` ссылается hreflang на RU-заглушку, закрытую в robots.txt.
 - Зенитные фонари: все 12 фото — одна и та же заглушка.
 
-**Ещё не проверялось:** `marketing/gtm-ga4-tags.md` (нужна панель GTM), разделы `Test_Elektro/docs/how-it-works.md`, `reading-reports.md`, `setup.md` построчно (проверены режимы, значения по умолчанию, расписание, Telegram, пути ZIP).
+**Ещё не проверялось:** разделы `Test_Elektro/docs/how-it-works.md`, `reading-reports.md`, `setup.md` построчно (проверены режимы, значения по умолчанию, расписание, Telegram, пути ZIP).
