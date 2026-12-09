@@ -44,9 +44,9 @@
   unzip-and-update.yml     — обработка ZIP из ai-updates/ (push на ai-updates/**.zip)
   delete-files.yml         — обработка списков из ai-deletes/ (push на ai-deletes/*.txt)
   audit-contacts.yml       — ручной (workflow_dispatch) поиск старых контактов в src/ (legacy)
-ai-updates/                — сюда загружается ZIP (скрипт удаляет его после обработки). (`ai-updates/backups/backup-rollback.zip` лежит в репозитории до сих пор: скрипт читает только `*.zip` верхнего уровня папки, поэтому он не мешает; удалить можно через `ai-deletes/`, если не нужен)
+ai-updates/                — сюда загружается ZIP (скрипт удаляет его после обработки). (`ai-updates/backups/backup-rollback.zip` лежит в репозитории до сих пор: скрипт читает только `*.zip` верхнего уровня папки, поэтому он не мешает; через `ai-deletes/` его удалить нельзя, разрешены только `public/`, `src/`, `docs/`: удалять вручную в GitHub)
 ai-deletes/                — сюда загружается .txt со списком файлов на удаление
-docs/                      — устарела: документация вынесена в репозиторий Vah509/Syte_elektro_docs
+docs/                      — только указатель `README.md` на репозиторий Vah509/Syte_elektro_docs (старые файлы удалены 2026-12-09)
 scripts/
   process-update.js        — оркестратор ZIP-обновления
   process-deletes.js       — удаление по списку

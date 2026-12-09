@@ -21,8 +21,8 @@
 По состоянию на 2026-10-31 решение: не править (`performance.md`). Пересмотреть при росте страниц или после крупных изменений; проверка: режим `audit` или `targets` в `Test_Elektro`.
 
 ## Порядок в репозиториях
-- Удалить `ai-updates/backups/backup-rollback.zip` в `elektro` (через `ai-deletes/`).
-- Заменить `docs/` в `elektro` и `Test_Elektro` ссылкой на этот репозиторий.
+- Удалить `ai-updates/backups/backup-rollback.zip` в `elektro` вручную в GitHub (через `ai-deletes/` нельзя).
+- Сделано 2026-12-09: `docs/` в `elektro` заменён указателем. `Test_Elektro/docs/` оставлен как копия (ZIP не умеет удалять файлы там), источник правды здесь.
 - Привести ZIP-автоматику `elektro` к Python-образцу (как в `Fin-control` и этом репозитории).
 
 ## Принятые решения (не предлагать заново)
