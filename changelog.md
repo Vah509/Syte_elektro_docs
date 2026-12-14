@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-14: в план добавлено наполнение подвала (`site/backlog.md`)
+- 2026-12-14: в план добавлены title/description для ГРЩ/ВРЩ и ШУЗ и пять тем статей (`site/backlog.md`)
 - 2026-12-14: план перелинковки на карточки, два варианта (`site/backlog.md`); статус индексации по Search Console (`marketing/seo.md`)
 - 2026-12-09: перенос документации завершён: в `elektro` удалены 12 старых файлов `docs/`, остался указатель `docs/README.md`, корневой `README.md` ведёт сюда (сверено по свежему клону). `Test_Elektro/docs/` оставлен как копия, источник правды здесь. `MIGRATION.md` убран (список в `cleanup-requests/`), ссылки на него исправлены (`README.md`, `START.md`, `WORKFLOW.md`, `marketing/seo.md`); `site/architecture.md`, `site/backlog.md`: актуальный статус `docs/` и `backup-rollback.zip` (удаляется вручную через GitHub, `ai-deletes/` не принимает `ai-updates/`)
 - 2026-12-09: `README.md`: четыре режима, добавлены `marketing/seo.md` и `archive/` в содержание
