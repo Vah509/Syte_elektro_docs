@@ -59,7 +59,8 @@ public/                    — отдаётся как есть
 src/
   assets/images/<папка>/   — ВСЕ фото сайта (оригиналы .jpg), см. photos-pipeline.md
   components/              — Header, Footer, FaqAccordion, AlsoMake, ContactBlock, Lightbox,
-                             Photo, WorkPhotos, WorkDescription, WorkSpecs, WorkBrands, WorkSimilar
+                             Photo, WorkPhotos, WorkDescription, WorkSpecs, WorkBrands, WorkSimilar,
+                             WorksBlock, WorksGroups (блоки работ на хабах)
   config.ts                — контакты, домены, GTM/Clarity
   content/config.ts        — схема коллекции «Виконані роботи»
   content/vykonani-roboty/ — карточки портфолио (*.md), сейчас 42
@@ -69,6 +70,8 @@ src/
   pages/                   — страницы (см. п. 5)
   utils/photo.ts           — поиск фото по строке-пути
   utils/similarWorksGraph.ts — граф «Схожих работ»
+  utils/worksSelection.ts  — выборка работ для блоков на главной, услугах, электромонтаже
+  utils/serviceLinks.ts    — тип работы → URL услуги (UA/RU), русские названия, направления главной
 README.md (указатель на документацию), package.json, package-lock.json, astro.config.mjs
 ```
 
@@ -120,6 +123,7 @@ Trailing slash во всех canonical обязателен. Astro генери�
 ## 6. Страницы, где продукты перечислены вручную
 
 Новый продукт = править ВСЕ эти места (подробно: `page-creation-guide.md`): `components/AlsoMake.astro`, `components/Header.astro` (UA и RU меню), `pages/index.astro`, `pages/ru/index.astro`, `pages/posluhy-ta-produktsiia/index.astro` (хаб), `pages/ru/uslugi-i-produktsiya/index.astro`, при необходимости `data/tags-registry.ts` (TYPE_LABELS) и таблица `Product Slug` в GTM.
+Новый продукт с карточками работ: добавить его тип также в `utils/serviceLinks.ts` (`SERVICE_URL`, `SERVICE_URL_RU`, `TYPE_LABELS_RU`, при необходимости `HOME_GROUP_TYPES`), иначе блоки работ на главной и бейдж типа в карточке не покажут ссылку.
 
 ## 7. CSS: что и где подключается
 
