@@ -96,3 +96,13 @@ GitHub → репозиторий → папка `ai-updates/` → Add file → 
 
 ---
 *elektroschit.com.ua | site/deploy-and-sitemap.md | 2026-10-28*
+
+## Слияние ветки в `main` через Pull Request (с телефона, проверено 2026-12-17)
+Опыт: ветка `Up-16-12`, три ZIP в её `ai-updates/`, Pull Request №2.
+1. Открыть `github.com/Vah509/elektro` (на телефоне удобнее «Версия для ПК»). Вверху жёлтая плашка с названием ветки и кнопкой **Compare & pull request**; если плашки нет, вкладка **Pull requests** → **New pull request**.
+2. Проверить направление: **base: `main`** ← **compare: ветка**. Заголовок любой, **Create pull request**.
+3. Вкладка **Files changed**: должны быть только ожидаемые файлы из ZIP и служебный `lastmod-map.json`. Ничего из `ai-updates/` и чужих страниц быть не должно.
+4. Вкладка **Conversation**: «All checks have passed» и «No conflicts with base branch». Тогда **Merge pull request** → **Confirm merge**. Окно «Try the Overview page» закрыть («Not now»).
+5. После слияния Cloudflare сам выкладывает `main` на боевой адрес (2–3 минуты), страницу обновить принудительно. Кнопкой **Delete branch** ветку можно удалить.
+6. При конфликтах (чаще всего `lastmod-map.json`, если `main` менялся после создания ветки) ничего не нажимать, показать Claude скриншот.
+7. После слияния обновить документацию (описание компонентов, дата слияния, журнал в `../marketing/seo.md`, раздел 10) отдельным ZIP.
