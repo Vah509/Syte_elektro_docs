@@ -37,7 +37,10 @@
 - Search Console, данные от 2026-12-11: проиндексировано 64, не проиндексировано 8. Обнаружены, не обходились (4): `hrshch-400a-skladskyi-kompleks`, `hrshch-avr-200a-skladske`, `shafa-keruvannia-ahro-ventyliatory-shakhty`, `shafa-keruvannia-zenitni-lihtari-ovr-pr100` (было 7). Обойдена 30.07, не в индексе (1): `shkpp-pidpir-povitria`. Ещё по одному: 404, robots.txt, переадресация (адреса не проверены). План перелинковки: `../site/backlog.md`.
 - Ahrefs используется для аудита (экспорты CSV в UTF-16LE: перед обработкой `iconv -f UTF-16LE -t UTF-8`).
 
-- **IndexNow (2026-12-26, не включено):** Вахтанг хочет автоматическое уведомление Bing и других участников о новых и изменённых страницах. План: Crawler Hints в Cloudflare (Caching → Configuration) и Bing Webmaster Tools. Google в IndexNow не участвует: для него sitemap и Search Console. Если уведомлений не видно, добавить отправку адресов после деплоя.
+- **IndexNow (включён 2026-12-26):** Cloudflare Crawler Hints (Caching → Configuration). Google в IndexNow не участвует. Через ~2 недели проверить в Bing Webmaster Tools, видны ли уведомления; если нет, добавить отправку адресов после деплоя.
+- **Bing Webmaster Tools (2026-12-26):** сайт импортирован из Search Console; `sitemap.xml` добавлен, 69 URL, ошибок и предупреждений 0.
+- **www (2026-12-26):** DNS `A www 192.0.2.1` (proxied) и Redirect Rule `www to root`: `http*://www.elektroschit.com.ua/*` → `https://elektroschit.com.ua/${2}`, 301, с параметрами. Проверено на `/kontakty/`.
+- **Cloudflare-коннектор (2026-12-26):** подключён к Claude, DNS читается; правила редиректа и настройки ботов отвечают 403. MX-записей у домена нет.
 
 ## 5. AI-краулеры (Cloudflare)
 - Переключатели AI Crawl Control отключены, все краулеры разрешены.

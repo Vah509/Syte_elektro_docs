@@ -85,7 +85,7 @@
 2. Тексты RU-страниц ГРЩ и КРМ: добавить недостающие фразы с частотностью (без title и H1, можно до замера).
 3. Структура и заголовки насосных станций, затем диспетчеризации и вентиляции (UA и RU).
 4. Добавить запросы Google Ads (нужна `ads-starogo-sajta-analiz.xlsx`).
-5. IndexNow: включить Crawler Hints в Cloudflare, добавить сайт в Bing Webmaster Tools (импорт из Search Console), проверить sitemap. Через ~2 недели проверить, видны ли уведомления.
+5. Сделано 2026-12-26: редирект `www`, Crawler Hints, Bing Webmaster Tools (sitemap, 69 URL). Около 09.01.2027 проверить уведомления IndexNow в Bing (подробности: `../marketing/seo.md`, раздел 4).
 6. Ссылки со старого сайта и с elektromontazh.kiev.ua.
 7. ZIP сайта по замечаниям аудита: только по команде Вахтанга.
 
