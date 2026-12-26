@@ -67,7 +67,7 @@ https://github.com/Vah509/Syte_elektro_docs и прочитай START.md.
 
 ### Режим D. SEO и анализ сайта
 Когда: аудит, правка title/description/hreflang, индексация, Search Console, Ahrefs, AI-краулеры, анализ данных, «что можно улучшить».
-Читать: `marketing/seo.md` (главное), `marketing/old-site-akcent-el.md` (старый сайт akcent-el.com.ua), `semanticheskoe-yadro-v1.xlsx` (семантическое ядро), `site/backlog.md`, при необходимости `marketing/gtm-ga4-tags.md` (аналитика), `testing/testing-site-check.md` (структурный аудит режимом `audit`), `site/performance.md`.
+Читать: `marketing/seo.md` (главное), `marketing/plan-2027.md` (план), `marketing/old-site-akcent-el.md` (старый сайт akcent-el.com.ua), `marketing/semantics/yadro-v2.csv` (семантическое ядро), `site/backlog.md`, при необходимости `marketing/gtm-ga4-tags.md` (аналитика), `testing/testing-site-check.md` (структурный аудит режимом `audit`), `site/performance.md`.
 Спросить у Вахтанга:
 1. Что нужно: аудит, конкретная правка, разбор данных (Search Console, Ahrefs, GA4)?
 2. Есть ли свежие данные (скриншот, экспорт)? Без них статус индексации не утверждать.

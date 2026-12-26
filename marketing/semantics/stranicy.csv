@@ -1,0 +1,16 @@
+Страница (UA),Страница (RU),Что закрывает,Статус,Ключевое изменение
+/posluhy-ta-produktsiia/dymovydalennia/,/ru/uslugi-i-produktsiya/shchity-dymoudaleniya/,Дымоудаление и противодымные клапаны,Есть,"Русские title/H1 под «шкаф»; блок про клапаны (очередь работ, п. 1)"
+/posluhy-ta-produktsiia/shuz/,/ru/uslugi-i-produktsiya/shuz/,ШУЗ и задвижки,Есть,Русские title/H1 под «шкаф управления задвижкой»; исполнения 24/220/380 В; раздел про пожежогасіння
+/posluhy-ta-produktsiia/hrshch/,/ru/uslugi-i-produktsiya/grshch-i-vrshch/,"ГРЩ, ВРЩ, ВРУ",Есть,"Добавить ВРУ в title, H1, первый абзац; подзаголовок с исполнениями ВРУ"
+/posluhy-ta-produktsiia/krm/,/ru/uslugi-i-produktsiya/krm/,КРМ (конденсаторные установки),Есть,Проверить украинские формулировки
+/posluhy-ta-produktsiia/plk/,/ru/uslugi-i-produktsiya/programmirovanie-plk/,"ПЛК (услуга), Schneider, шкаф автоматизации",Есть,"Расширить: бренды, примеры, диспетчеризация"
+/posluhy-ta-produktsiia/dvyhuny/,/ru/uslugi-i-produktsiya/shchity-upravleniya-dvigatelyami/,"Щиты управления двигателями, возможно вентиляция",Есть,Вентиляция выносится на отдельную новую страницу
+/posluhy-ta-produktsiia/ahro/,/ru/uslugi-i-produktsiya/elektroschity-dlya-agro/,Агро,Есть,Нет данных в Planner; опираться на опыт клиентов
+/posluhy-ta-produktsiia/zenitni-lihtari/,/ru/uslugi-i-produktsiya/zenitnyye-fonari/,Зенитные фонари (дымоудаление),Есть,12 одинаковых фото заменить реальными
+/posluhy-ta-produktsiia/elektromontazh/,/ru/uslugi-i-produktsiya/elektromontazh/,Электромонтаж,Есть,Вне семантики этих выгрузок
+/,/ru/,Щиты на заказ (общие),Есть,Усилить под «изготовление электрощитов на заказ»
+Блок на ГРЩ/ВРЩ/ВРУ: ШРС,,Силовые распределительные шкафы (ШРС),Предложение,Решено 2026-12-26: делаем по ТЗ или схеме
+"НОВАЯ: насосные станции (UA+RU, имя адреса предварительное)",,Насосные станции и их автоматизация,Предложение,Первая из новых страниц; 2 карточки уже есть
+НОВАЯ: ШУНО / освещение (UA+RU),,ШУНО и освещение (в т.ч. ЩЗО),Предложение,Своих работ по наружному освещению нет
+НОВАЯ: диспетчеризация и SCADA/HMI (UA+RU),,Диспетчеризация,Предложение,Связка с ПЛК; 1 карточка (ШКСДВ)
+НОВАЯ: щит управления вентиляцией (UA+RU),,Вентиляция,Предложение,Опросник для расчёта цены
