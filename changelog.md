@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-26: концепция страниц, покрытие ядра, IndexNow, «Где остановились» (`marketing/plan-2027.md`, `marketing/seo.md`, `site/backlog.md`, `marketing/semantics/`: три новых CSV)
+
 - 2026-12-26: раздел «Где остановились» обновлён для перехода в новый чат (`site/backlog.md`)
 
 - 2026-12-26: elektromontazh.kiev.ua как источник ссылок (`marketing/plan-2027.md`), его выгрузка в `marketing/semantics/exports/`

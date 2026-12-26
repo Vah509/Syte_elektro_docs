@@ -37,6 +37,8 @@
 - Search Console, данные от 2026-12-11: проиндексировано 64, не проиндексировано 8. Обнаружены, не обходились (4): `hrshch-400a-skladskyi-kompleks`, `hrshch-avr-200a-skladske`, `shafa-keruvannia-ahro-ventyliatory-shakhty`, `shafa-keruvannia-zenitni-lihtari-ovr-pr100` (было 7). Обойдена 30.07, не в индексе (1): `shkpp-pidpir-povitria`. Ещё по одному: 404, robots.txt, переадресация (адреса не проверены). План перелинковки: `../site/backlog.md`.
 - Ahrefs используется для аудита (экспорты CSV в UTF-16LE: перед обработкой `iconv -f UTF-16LE -t UTF-8`).
 
+- **IndexNow (2026-12-26, не включено):** Вахтанг хочет автоматическое уведомление Bing и других участников о новых и изменённых страницах. План: Crawler Hints в Cloudflare (Caching → Configuration) и Bing Webmaster Tools. Google в IndexNow не участвует: для него sitemap и Search Console. Если уведомлений не видно, добавить отправку адресов после деплоя.
+
 ## 5. AI-краулеры (Cloudflare)
 - Переключатели AI Crawl Control отключены, все краулеры разрешены.
 - **Этап 2 не завершён:** выборочно закрыть обучающие боты (GPTBot, ClaudeBot, Bytespider, CCBot), оставить поисковые и цитирующие (OAI-SearchBot, Claude-SearchBot, PerplexityBot). Настраивается в панели Cloudflare вручную, не в коде.
