@@ -1,7 +1,6 @@
 # Семантика elektroschit.com.ua
 
-- `yadro-v2.csv`: ядро, 610 фраз (главный файл).
-- `semanticheskoe-yadro-v2.xlsx`: то же в Excel со всеми листами (заливается вручную).
+- `yadro-v2.csv`: ядро, 610 фраз (главный файл, правки только сюда). Excel в репозитории не храним, делаем по запросу.
 - `klastery.csv`, `stranicy.csv`, `hvosty.csv`, `shkaf-vs-shchit.csv`, `slovar.csv`: остальные листы.
 - `exports/`: исходные выгрузки SE Ranking от 2026-12-26 (база Украина). Цифры сервиса это оценки.
 

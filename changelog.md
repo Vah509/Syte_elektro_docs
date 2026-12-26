@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-26: формат хранения семантики CSV, Excel не храним (`marketing/semantics/README.md`)
+
 - 2026-12-26: новая папка `marketing/semantics/` (ядро v2 в CSV, выгрузки SE Ranking)
 - 2026-12-26: новый `marketing/plan-2027.md` (план и решения, страницы с 15.01.2027); ядро `marketing/semantics/yadro-v2.csv` (SE Ranking, фразы конкурентов); `site/backlog.md`, `START.md`, `README.md`, `marketing/seo.md`: ссылки и текущее состояние
 
