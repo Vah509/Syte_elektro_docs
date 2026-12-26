@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-26: elektromontazh.kiev.ua как источник ссылок (`marketing/plan-2027.md`), его выгрузка в `marketing/semantics/exports/`
+
 - 2026-12-26: в ядро добавлены данные пакетной проверки SE Ranking, ещё 39 фраз (`marketing/semantics/yadro-v2.csv`)
 
 - 2026-12-26: формат хранения семантики CSV, Excel не храним (`marketing/semantics/README.md`)
