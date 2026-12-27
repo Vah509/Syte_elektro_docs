@@ -1,6 +1,6 @@
 # Доставка изменений, удаление файлов, sitemap
 
-Сверено с `scripts/process-update.js`, `scripts/process-deletes.js`, `scripts/lib/*.js`, `.github/workflows/*.yml`, `src/pages/sitemap.xml.ts`, 2026-10-28.
+Сверено с `scripts/process-update.js`, `scripts/notify-result.js`, `.github/workflows/unzip-and-update.yml` 2026-12-27 (разделы 2 и 3: сверка 2026-10-28).
 Заменяет прежние `deploy-and-sitemap` (v1/v2) и `sitemap-and-deploy-process.md`.
 
 Общее правило работы с владельцем: **обсуждение структуры → явное подтверждение → ZIP**. Без подтверждения ZIP не собираем.
@@ -22,24 +22,27 @@
 GitHub → репозиторий → папка `ai-updates/` → Add file → Upload files → ZIP → Commit. Через несколько минут приходят два сообщения в Telegram.
 
 ### Что происходит (workflow `unzip-and-update.yml`)
-Триггер: push, изменивший `ai-updates/**.zip`. Шаги job:
-1. checkout с полной историей (`fetch-depth: 0`);
-2. проверка, что в `ai-updates/` сейчас есть ZIP (защита от зацикливания: сам коммит бота удаляет ZIP и тоже подпадает под триггер — тогда job завершается без действий);
-3. Node 20, git-пользователь бота, `npm install`;
+Триггер: push, изменивший `ai-updates/**.zip`. Деплои идут по очереди (`concurrency: deploy`, без отмены идущего). Шаги job:
+1. checkout свежего состояния ветки (`ref: github.ref_name`, `fetch-depth: 0`);
+2. проверка, что в `ai-updates/` есть ZIP (защита от зацикливания);
+3. Node 20, git-пользователь бота, `npm ci`;
 4. `node scripts/process-update.js` (секреты `TELEGRAM_TOKEN`, `TELEGRAM_TO`);
-5. «Commit and Push changes» — `if: always()`: `git add .` → коммит `🤖 Авто-обновление сайта` → `git push origin <ветка>`. Выполняется ВСЕГДА, чтобы удаление ZIP попало в репозиторий даже при провале сборки. При успехе в коммит едут и файлы архива, и новый `lastmod-map.json`; при провале — только удаление ZIP.
+5. «Commit and Push changes»: `git add -A` → коммит `🤖 Авто-обновление сайта` → `git pull --rebase` → `git push`. Выполняется и при провале сборки, чтобы удаление ZIP попало в репозиторий;
+6. «Telegram result» (`scripts/notify-result.js`): 🟢 уходит только после успешного push. Если push не прошёл, приходит 🔴 «не вдалося зберегти»: проверить, остался ли ZIP, удалить и залить заново. Ошибка до сборки (например, `npm ci`) тоже даёт 🔴.
+
+`node_modules/`, `dist/`, `.astro/` в git не хранятся (`.gitignore`, очистка 2026-12-27). Cloudflare Pages сам выполняет `npm run build` и берёт `dist`. О результате сборки в Cloudflare скрипт не сообщает. Старая точка отката `ai-updates/backups/` удалена; откат: Cloudflare → Deployments → Rollback (репозиторий не меняется) или отмена коммита в git.
 
 ### `process-update.js`, по шагам
 1. Ищет первый `*.zip` в `ai-updates/`; нет — выход без действий. (Несколько ZIP в одном коммите обрабатываются по одному: после коммита бота удаление первого снова даёт триггер.)
 2. Читает список файлов архива (`lib/read-archive.js`, `unzip -l`).
 3. Считает карту дат (`lib/lastmod.js · computeLastmodMap`) по реальной git-истории ДО любых изменений: сканируются `src/pages` (рекурсивно, включая `ru/`) и `src/content/vykonani-roboty` (`.md`); файлы с именем на `[` пропускаются; нет истории — сегодняшняя дата (счётчик `gitFailures`).
 4. `applyArchiveDatesOverride`: для КАЖДОГО `.astro` и `.md` из списка архива (кроме `[…]`) ставит сегодняшнюю дату. Побочный эффект: если в ZIP лежат `.astro`/`.md` вне страниц (компоненты, `docs/*.md`), их ключи тоже попадут в `lastmod-map.json`. На sitemap это не влияет (он берёт только ключи страниц), файл слегка «пухнет».
-5. Создаёт staging `/tmp/em-staging` (`cp -a` репозитория без `.git`, вместе с `node_modules`) и распаковывает ZIP поверх (`unzip -o`). Реальный репозиторий пока не тронут.
+5. Создаёт staging `/tmp/em-staging` (`cp -a` репозитория без `.git`, вместе с установленными `node_modules`) и распаковывает ZIP поверх (`unzip -o`). Реальный репозиторий пока не тронут.
 6. Фото (`lib/optimize-photos.js`): для всех `.jpg/.jpeg` из архива, по расширению (путь не важен): ширина ≤ 1200 px → «ОК»; > 1200 → сжатие до 1200 px, JPEG q85, строка «ОПТ» (размер до → после); ошибка анализа → отдельная строка, остальные файлы продолжаются.
 7. Telegram, сообщение 1: репозиторий, время (Europe/Bratislava), имя ZIP, список файлов (кроме фото), отчёт по фото или «Нових зображень в архіві немає».
 8. Тестовая сборка `npm run build` в staging (`lib/test-build.js`).
 9. Успех: пишет `lastmod-map.json` в staging, `promoteToRepo` копирует staging в репозиторий (`dist/` и `node_modules/` временно выносятся и не копируются). Провал: репозиторий НЕ меняется (ни файлы, ни даты).
-10. Telegram, сообщение 2: 🟢 «Оновлення успішне (Astro Build розгорнуто)» либо 🔴 «Помилка збірки» + последние ~8 строк ошибки.
+10. 🔴 при провале сборки (+ последние ~8 строк ошибки) или при неожиданной ошибке (повреждённый архив) отправляется сразу. 🟢 откладывается: его шлёт `notify-result.js` после push.
 11. `finally`: ZIP удаляется ВСЕГДА (даже при неожиданном исключении), staging убирается.
 12. Код выхода: 0 — успех; 1 — провал сборки или неожиданная ошибка.
 
@@ -91,7 +94,8 @@ GitHub → репозиторий → папка `ai-updates/` → Add file → 
 
 ## 4. Прочие workflow и заметки
 
-- `audit-contacts.yml` — ручной запуск (`workflow_dispatch`); ищет в `src/` старые контакты и canonical (`elektromontazh.kiev.ua`, старый телефон/email) и сохраняет `audit-contacts.txt`. Legacy; используется при необходимости.
+- `audit-contacts.yml` (разовая проверка старых контактов) и `cleanup-repo.yml` (разовая очистка git) удалены 2026-12-27. Остались `unzip-and-update.yml` и `delete-files.yml`. У `delete-files.yml` очереди нет: не заливать удаление и ZIP одновременно.
+- При правке файлов в GitHub UI выбирать **Commit directly to the main branch**: правка в отдельной ветке даёт только preview-сборку.
 - После загрузки Cloudflare-деплой занимает несколько минут: PSI/проверку делать позже (сначала показывается старая версия).
 
 ---

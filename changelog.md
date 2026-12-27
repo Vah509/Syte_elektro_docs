@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-27: новый порядок деплоя (`site/deploy-and-sitemap.md`, `site/tools.md`, `site/site-changelog.md`, `site/backlog.md`)
+
 - 2026-12-27: итоги аудита после правок сайта (description, hreflang, минификация JS): `marketing/seo.md`, `site/backlog.md`, `site/architecture.md`, `site/layouts-and-components.md`
 
 - 2026-12-26: настроены редирект `www`, Crawler Hints (IndexNow), Bing Webmaster Tools (`marketing/seo.md`, `marketing/plan-2027.md`, `site/backlog.md`)
