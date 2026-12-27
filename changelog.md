@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-27: итоги аудита после правок сайта (description, hreflang, минификация JS): `marketing/seo.md`, `site/backlog.md`, `site/architecture.md`, `site/layouts-and-components.md`
+
 - 2026-12-26: настроены редирект `www`, Crawler Hints (IndexNow), Bing Webmaster Tools (`marketing/seo.md`, `marketing/plan-2027.md`, `site/backlog.md`)
 
 - 2026-12-26: концепция страниц, покрытие ядра, IndexNow, «Где остановились» (`marketing/plan-2027.md`, `marketing/seo.md`, `site/backlog.md`, `marketing/semantics/`: три новых CSV)

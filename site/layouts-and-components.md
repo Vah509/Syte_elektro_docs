@@ -21,7 +21,7 @@
 | `canonical` | string | ✅ | полный URL с `/` на конце, через `SITE_CANONICAL` |
 | `crumbs` | `{label, href?}[]` | ✅ | `[]` — крошки не рисуются. Последний элемент (текущая страница) без `href` |
 | `lang` | `'uk'\|'ru'` | ❌ | по умолчанию `uk`. Влияет на `<html lang>`, og:locale (`uk_UA`/`ru_UA`), тексты Header/Footer/крошек |
-| `altUrl` | string | ❌ | путь (`/ru/...` или `/...`) той же страницы на другом языке. Если передан — hreflang-теги (uk, ru, x-default) и переключатель УКР/РУС в шапке |
+| `altUrl` | string | ❌ | путь (`/ru/...` или `/...`) той же страницы на другом языке. Если передан — hreflang-теги (uk, ru, x-default) и переключатель УКР/РУС в шапке. `noHreflang: true` оставляет переключатель без hreflang (если другая версия закрыта от индексации) |
 | `ogType` | `'website'\|'article'` | ❌ | по умолчанию `website`; карточки портфолио — `article` |
 | `verifyMeta` | `{name, content}[]` | ❌ | мета верификации (Search Console и т. п.) |
 | `styles` | string[] | ❌ | имена файлов из `public/css/` без `.css`; вшиваются inline после `main.css` в указанном порядке. Неизвестное имя = ошибка сборки |

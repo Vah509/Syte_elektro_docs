@@ -24,7 +24,7 @@
 | Удаление файлов | список `.txt` в `ai-deletes/` → GitHub Actions (подробно: `deploy-and-sitemap.md`) |
 | Фото | `astro:assets` + `sharp` (WebP q78), оригиналы в `src/assets/images/` (подробно: `photos-pipeline.md`) |
 | CSS | собственная система, префикс `em-`, файлы в `public/css/`, вшиваются inline в `<head>` на этапе сборки |
-| JS | ванильный, `public/js/em-site.js` и `public/js/em-work-lightbox.js` |
+| JS | ванильный, `public/js/em-site.js` и `public/js/em-work-lightbox.js`; при сборке сжимаются интеграцией `minify-public-js` в `astro.config.mjs` |
 | Шрифты | self-host в `public/fonts/` (Geologica 700 — заголовки, Manrope 400–600 — текст), `font-display: swap`, БЕЗ `preload` (preload ухудшал LCP) |
 | Sitemap | собственный `src/pages/sitemap.xml.ts` (пакет `@astrojs/sitemap` не используется: падал на динамическом роуте) |
 | Аналитика | GTM `GTM-PZSRTZ2T`, GA4 `G-BQR848YQKK` (см. `marketing/gtm-ga4-tags.md`); Clarity не подключён (`CLARITY_ID = ''`) |
