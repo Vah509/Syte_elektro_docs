@@ -2,6 +2,8 @@
 
 Новые записи сверху. Формат: `ГГГГ-ММ-ДД: что изменилось (файл)`.
 
+- 2026-12-30: IndexNow проверен, статус индексации Google и Bing, запрос 5 карточек, ответы ИИ, идея информационных статей (`marketing/seo.md`, `site/backlog.md`)
+
 - 2026-12-28: первый замер позиций (`marketing/positions/`)
 
 - 2026-12-27: новый порядок деплоя (`site/deploy-and-sitemap.md`, `site/tools.md`, `site/site-changelog.md`, `site/backlog.md`)
